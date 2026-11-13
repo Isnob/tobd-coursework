@@ -1,0 +1,3 @@
+zone,period,origins,first,last,train_first,train_last,horizons,scenario_version
+IT-North,test,301,2026-01-01,2026-11-02,2024-03-15,2025-12-31,"[1, 2, 3, 4, 5]",advance_preparation_v2
+IT-North,validation,360,2025-01-01,2025-12-26,2024-03-15,2024-12-31,"[1, 2, 3, 4, 5]",advance_preparation_v2

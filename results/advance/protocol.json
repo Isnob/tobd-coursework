@@ -1,0 +1,33 @@
+{
+  "research_question": "Value of advance irrevocable day and time scheduling under uncertain future electricity prices",
+  "scope": "All 26 existing European bidding zones and two observed Russian price aggregates; no selection by test gain",
+  "horizon_rule": "All valid lead offsets exposed by the checked weather archive minus the conservative availability guard. Technical data coverage is not a business deadline.",
+  "deadline_rule": "Parameterized independently of forecast lead. Evaluate daily increments over the supported range; no single preferred deadline is prescribed.",
+  "decision_time": "09:00 task-local time, an experimental pre-publication information origin",
+  "duration_hours": 6,
+  "power_MW": 1,
+  "preparation_lead_hours": "All feasible daily-step values separately for each deadline window; not a fixed enterprise requirement",
+  "parameter_status": "Duration, power, release time and preparation are scenario parameters, not measured enterprise requirements",
+  "commitment": "Choose once at origin; no later rescheduling with newly published prices",
+  "known_price_rule": "Delivery days through origin market date: Europe/Berlin for EU; Europe/Moscow for both observed Russian aggregates",
+  "price_features": "Previous completed local day and earlier profiles; known current market-day mean. Never full unmasked local D0.",
+  "weather_features": [
+    "temperature_2m",
+    "wind_speed_100m",
+    "shortwave_radiation",
+    "cloud_cover"
+  ],
+  "weather_archive": "Open-Meteo Previous Runs gfs_seamless; offset=h+2, documented offsets through7; current unknown local-hour forecasts use offset3",
+  "weather_provenance_limit": "Conservative older mixed-run information bundle under documented fixed-lead semantics. Exact historical issuance and publication timestamps not independently reconstructed.",
+  "weather_spatial_limit": "One disclosed representative coordinate per zone; not capacity-weighted national weather",
+  "weather_heuristic": "Fixed negative equal-weight standardized wind and solar index; normalizers fitted on past forecast values only; not a price forecast",
+  "paired_weather_comparison": "Identical training and evaluation rows for each model with and without weather",
+  "price_history_sensitivity": "Separate Ridge comparisons trained on last year, last two years and entire comparable source history",
+  "validation": "Origin dates in2025 with all execution and forecast target intervals before2026; purge by maximum supported horizon",
+  "test": "2026 retrospective evaluation on common complete origins for all methods and window sizes",
+  "independence_limit": "Each origin is a separate counterfactual one-task case. Cases are not simultaneous jobs in a finite-capacity queue; no annual enterprise profit is inferred by summing them.",
+  "procurement": "Price-taking settlement at observed day-ahead index under pass-through contract; no auction-order execution, imbalance or capacity charges simulated",
+  "statistical_status": "Retrospective exploratory comparison; prices2026 have been inspected in earlier designs. Prospective validation requires later data.",
+  "known_price_benchmark": "Best fully known price block at commitment time, when such a block is feasible; additional delay beyond earliest readiness is evaluated separately",
+  "validation_purge": "All target intervals and executions stay before2026; latest origins removed by maximum lead"
+}
