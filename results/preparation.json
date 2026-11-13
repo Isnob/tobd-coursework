@@ -1,0 +1,54 @@
+{
+  "snapshot_end": "2026-11-04",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "timing_mode": "local files, Parquet archives and cached HTTP responses, 3 repeats median (1 pass for ML); network time excluded",
+  "source_counts": {
+    "price": {
+      "rows": 97563,
+      "nulls": 0
+    },
+    "power": {
+      "rows": 275040,
+      "nulls": 244040
+    },
+    "weather": {
+      "rows": 343920,
+      "nulls": 0
+    },
+    "holidays": {
+      "rows": 154,
+      "nulls": 0
+    },
+    "eurostat": {
+      "rows": 104,
+      "nulls": 0
+    },
+    "opsd": {
+      "rows": 17540,
+      "nulls": 0
+    },
+    "news_raw": {
+      "rows": 2957,
+      "nulls": 0
+    },
+    "news": {
+      "rows": 2239,
+      "nulls": 0
+    },
+    "ru_raw": {
+      "rows": 513600,
+      "nulls": 1070328
+    }
+  },
+  "tfidf_shape": [
+    2239,
+    620
+  ],
+  "eurostat_last_month": "2026-08",
+  "advance_panel_shape_de": [
+    351840,
+    16
+  ],
+  "advance_28_zones_test_fit_total_s": 395.3228757530451
+}

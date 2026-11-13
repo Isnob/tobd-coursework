@@ -1,3 +1,16 @@
 data/
 .ipynb_checkpoints/
 .venv/
+.claude/
+.ruff_cache/
+
+backups/
+__pycache__/
+results/render*/
+results/compare/
+results/*.log
+results/forecast_*.csv
+results/advance/*.parquet
+results/advance/*.log
+results/advance/seasonal_results.csv
+.DS_Store
