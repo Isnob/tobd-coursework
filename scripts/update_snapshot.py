@@ -8,9 +8,7 @@ import json
 import sqlite3
 
 import pandas as pd
-
-import etl
-import models
+from src import etl, models
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--start',default='2026-10-24')

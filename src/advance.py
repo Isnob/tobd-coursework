@@ -15,9 +15,9 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-import models
+from src import models
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'results/advance';OUT.mkdir(exist_ok=True)
 TZ={z:'Europe/Berlin' for z in models.ZONES}
 TZ.update({'ES':'Europe/Madrid','PT':'Europe/Lisbon','FR':'Europe/Paris','NL':'Europe/Amsterdam',

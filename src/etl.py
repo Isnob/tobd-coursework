@@ -1,6 +1,6 @@
 """Этап 2.3: загрузка, очистка, разметка новостей, слияние и сохранение данных.
 
-Функции используются в ноутбуке 03_data_preparation.ipynb.
+Функции используются в ноутбуке 02_data_preparation.ipynb.
 Этот же файл — скрипт обновления базы за новый период:
 
     python etl.py 2026-10-01 2026-10-23
@@ -25,7 +25,7 @@ import truststore
 # которого нет во встроенном наборе сертификатов Python
 truststore.inject_into_ssl()
 
-DB = str(Path(__file__).resolve().parent / 'data' / 'energy.db')
+DB = str(Path(__file__).resolve().parents[1] / 'data' / 'energy.db')
 # 5 крупнейших центров потребления Германии: город → (широта, долгота)
 CITIES = {'Berlin': (52.52, 13.41), 'Hamburg': (53.55, 9.99), 'Munich': (48.14, 11.58),
           'Frankfurt': (50.11, 8.68), 'Cologne': (50.94, 6.96)}
@@ -49,7 +49,7 @@ EXTRA_START = '2023-01-01'  # после энергокризиса
 def get(url, params=None, refresh=False):
     """HTTP-кэш сохраняет воспроизводимый срез; ETL_OFFLINE=1 запрещает сеть."""
     key = hashlib.sha256(json.dumps([url, params], sort_keys=True).encode()).hexdigest()
-    path = Path(__file__).resolve().parent / 'data' / 'http_cache' / (key + '.bin')
+    path = Path(__file__).resolve().parents[1] / 'data' / 'http_cache' / (key + '.bin')
     if path.exists() and (not refresh or os.environ.get('ETL_OFFLINE') == '1'):
         r = requests.Response()
         r.status_code, r._content, r.encoding, r.url = 200, path.read_bytes(), 'utf-8', url

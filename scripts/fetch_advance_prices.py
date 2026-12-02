@@ -7,9 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import pandas as pd
-
-import models
-from etl import get
+from src import models
+from src.etl import get
 
 OUT=Path('data/advance');OUT.mkdir(parents=True,exist_ok=True)
 rows=[]

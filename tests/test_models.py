@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import models
+from src import models
 
 
 def fixture(start,end,tz='Europe/Berlin'):

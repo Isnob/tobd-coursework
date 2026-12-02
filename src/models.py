@@ -14,7 +14,7 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-DB = str(Path(__file__).resolve().parent / 'data' / 'energy.db')
+DB = str(Path(__file__).resolve().parents[1] / 'data' / 'energy.db')
 SPLIT = '2025-10-01'
 WINDOW = 6
 MARKETS = {
@@ -198,7 +198,7 @@ ZONE_COUNTRY = {'DE-LU':'DE','GR':'EL','IT-North':'IT','DK1':'DK','DK2':'DK','SE
 
 
 def zones_overview(start, end):
-    from etl import get
+    from src.etl import get
     rows = []
     for zone in ZONES:
         print('Обзор зоны:', zone, flush=True)
@@ -219,7 +219,7 @@ def zones_overview(start, end):
 
 
 def zones_with_mix(overview,start='2023-01-01',end='2025-12-31'):
-    from etl import load_generation_mix
+    from src.etl import load_generation_mix
     table = overview.copy()
     table['страна'] = [ZONE_COUNTRY.get(z,z) for z in table.index]
     mix = load_generation_mix(sorted(set(table['страна'])-{'CH'}),start,end)

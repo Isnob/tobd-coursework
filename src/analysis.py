@@ -1,4 +1,4 @@
-"""Полный пересчёт исследовательской части: python analysis.py.
+"""Полный пересчёт исследовательской части: python -m src.analysis.
 
 Не меняет источники: читает energy.db; сетевые обзоры сохраняются HTTP-кэшем.
 Метод выбирается на январе–сентябре 2025, затем оценивается на нетронутом тесте.
@@ -20,7 +20,7 @@ from sklearn.cluster import KMeans
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 
-import models
+from src import models
 
 OUT=Path('results'); OUT.mkdir(exist_ok=True)
 FIG=Path('figures'); FIG.mkdir(exist_ok=True)
@@ -186,11 +186,16 @@ def run():
     _fig,ax=plt.subplots()
     for (m,d),c in zip(recent.items(),COLORS):ax.plot(d.groupby('hour').price.mean()/d.price.mean(),label=m,color=c)
     ax.set(xlabel='местный час',ylabel='средняя цена часа / средняя за период',xticks=range(0,24,2));ax.legend(fontsize=8);save_fig('daily_profile')
-    loadstats=[];factor_rows=[];_fig,axes=plt.subplots(1,2,figsize=(11,4))
+    loadstats=[];factor_rows=[];_fig,axes=plt.subplots(1,2,figsize=(11.5,4.2))
+    ax2=axes[1].twinx()
+    ax2.spines['top'].set_visible(False)
     for (m,d),c in zip(recent.items(),COLORS):
         if 'load' not in d:continue
         h=d.groupby('hour')['load'].mean()/d['load'].mean();mon=d.groupby('month')['load'].mean()/d['load'].mean()
-        axes[0].plot(h,label=m,color=c);axes[1].plot(mon,label=m,color=c)
+        temp_mon=d.groupby('month')['temperature_2m'].mean()
+        axes[0].plot(h,label=m,color=c,lw=1.8)
+        axes[1].plot(mon,label=m,color=c,lw=1.8)
+        ax2.plot(temp_mon,color=c,ls='--',lw=1.3,alpha=0.8)
         week=d[d.dow<5]['load'].mean();weekend=d[d.dow>=5]['load'].mean()
         reg_mon=d[(d.dow<5)&(d.is_holiday==0)].groupby('month')['load'].mean()
         hol_obs=d[(d.dow<5)&(d.is_holiday==1)]
@@ -205,7 +210,11 @@ def run():
                 factor_rows.append({'рынок':m,'показатель':col,
                                     'rho с ценой':d[col].corr(d.price,method='spearman'),
                                     'rho с нагрузкой':d[col].corr(d['load'],method='spearman')})
-    axes[0].set(xlabel='местный час',ylabel='нагрузка / средняя');axes[1].set(xlabel='месяц',ylabel='нагрузка / средняя');axes[0].legend(fontsize=8)
+    axes[0].set(xlabel='местный час',ylabel='нагрузка / средняя')
+    axes[1].set(xlabel='месяц',ylabel='нагрузка / средняя (сплошная)',xticks=range(1,13))
+    ax2.set_ylabel('температура, °C (пунктир)')
+    ax2.grid(False)
+    axes[0].legend(fontsize=8)
     save_fig('load_patterns');save_table('load_statistics',pd.DataFrame(loadstats));save_table('factor_corr',pd.DataFrame(factor_rows))
     with sqlite3.connect(f'file:{models.DB}?mode=ro',uri=True) as con:
         news_df=pd.read_sql("SELECT topic as тема, COUNT(*) as статей, AVG(price_signal) as средний_знак FROM news GROUP BY topic ORDER BY статей DESC",con)
@@ -282,7 +291,7 @@ def finish():
     _fig,ax=plt.subplots()
     ax.scatter(countries['ветер − солнце']*100,countries['потолок экономии, %'])
     for country,row in countries.iterrows():ax.annotate(country,(row['ветер − солнце']*100,row['потолок экономии, %']),fontsize=8)
-    ax.set(xlabel='ветер минус солнце, п.п. выработки страны',ylabel='средний потолок по зонам страны, %');save_fig('zones_mix')
+    ax.set(xlabel='перевес ветра над солнцем (ВЭС − СЭС), п.п. выработки',ylabel='средний потолок экономии по стране, %');save_fig('zones_mix')
     _fig,axes=plt.subplots(1,5,figsize=(15,4))
     for ax,(_,r) in zip(axes,summary.iterrows()):
         vals=[r['стоимость: постоянный график'],r['стоимость: по прогнозу'],r['стоимость: идеальный выбор']]

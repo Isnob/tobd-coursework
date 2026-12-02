@@ -3,9 +3,8 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import pandas as pd
-
-import models
-from etl import load_russia
+from src import models
+from src.etl import load_russia
 
 raw=load_russia('2026-11-05','2026-11-07')
 raw['zone']=raw.zsp.str.startswith('FZSB').map({True:'RU-SIB',False:'RU-EU'})

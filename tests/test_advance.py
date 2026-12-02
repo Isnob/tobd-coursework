@@ -2,8 +2,7 @@ import unittest
 
 import numpy as np
 import pandas as pd
-
-from advance import (
+from src.advance import (
     candidates,
     case_cost,
     choose_block,

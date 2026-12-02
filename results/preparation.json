@@ -1,6 +1,6 @@
 {
   "snapshot_end": "2026-11-04",
-  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
   "python": "3.14.7",
   "timing_mode": "local files, Parquet archives and cached HTTP responses, 3 repeats median (1 pass for ML); network time excluded",
   "source_counts": {

@@ -9,9 +9,8 @@ import pandas as pd
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-
-import models
-from advance import OUT, load_prices
+from src import models
+from src.advance import OUT, load_prices
 
 rows=[];annual=[];profiles=[]
 fig,axes=plt.subplots(7,4,figsize=(16,20))
