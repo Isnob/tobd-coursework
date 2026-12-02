@@ -14,3 +14,4 @@ results/advance/*.parquet
 results/advance/*.log
 results/advance/seasonal_results.csv
 .DS_Store
+results/document_structure.json

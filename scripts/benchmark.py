@@ -15,10 +15,7 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import advance
-import analysis
-import etl
-import models
+from src import advance, analysis, etl, models
 
 START, END = '2019-01-01', '2026-11-04'
 

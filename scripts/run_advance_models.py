@@ -8,9 +8,8 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import pandas as pd
-
-import models
-from advance import SCENARIO_VERSION
+from src import models
+from src.advance import SCENARIO_VERSION
 
 R=Path('results/advance');zones=list(models.ZONES)+['RU-EU','RU-SIB']
 
@@ -24,7 +23,7 @@ def run_one(z,period):
     env=os.environ.copy();env['OMP_NUM_THREADS']='2';env['OPENBLAS_NUM_THREADS']='2'
     log=R/f'model_{z}_{period}.log'
     with log.open('w') as f:
-        result=subprocess.run([sys.executable,'advance.py',z,'--period',period],stdout=f,stderr=subprocess.STDOUT,env=env,check=False)
+        result=subprocess.run([sys.executable,'-m','src.advance',z,'--period',period],stdout=f,stderr=subprocess.STDOUT,env=env,check=False)
     return z,'ok' if result.returncode==0 else 'FAILED'
 
 for period in ['validation','test']:
